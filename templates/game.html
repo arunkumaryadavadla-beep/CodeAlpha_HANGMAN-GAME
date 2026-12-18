@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEVIL'S HANGMAN - Game</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="game-page">
+    <div class="game-container">
+
+        <!-- HEADER -->
+        <header class="game-header">
+            <h1>DEVIL'S <span>HANGMAN</span></h1>
+            <p>GUESS THE WORD AND SAVE THE PERSON</p>
+        </header>
+
+        <!-- STATUS -->
+        <div class="game-status">
+
+            <div class="status-card">
+                <span>SUPPORTING STONES</span>
+                <h2>{{ stones }} / 5</h2>
+            </div>
+
+            <div class="status-card">
+                <span>CHANCES LEFT</span>
+                <h2>{{ remaining }} / 5</h2>
+            </div>
+
+        </div>
+
+        <!-- HANGING PERSON AND STONES -->
+        <div class="hangman-container">
+
+            <svg viewBox="0 0 300 450" class="hangman-svg">
+
+                <!-- ROPE -->
+                <path d="M150 25 V100"
+                      stroke="#FFD43B"
+                      stroke-width="5"
+                      fill="none"/>
+
+                <!-- HEAD -->
+                <circle cx="150" cy="125" r="25"
+                        fill="none"
+                        stroke="#FFD43B"
+                        stroke-width="6"/>
+
+                <!-- BODY -->
+                <line x1="150" y1="150" x2="150" y2="240"
+                      stroke="#FFD43B"
+                      stroke-width="6"/>
+
+                <!-- LEFT ARM -->
+                <line x1="150" y1="175" x2="110" y2="210"
+                      stroke="#FFD43B"
+                      stroke-width="6"/>
+
+                <!-- RIGHT ARM -->
+                <line x1="150" y1="175" x2="190" y2="210"
+                      stroke="#FFD43B"
+                      stroke-width="6"/>
+
+                <!-- LEFT LEG -->
+                <line x1="150" y1="240" x2="115" y2="290"
+                      stroke="#FFD43B"
+                      stroke-width="6"/>
+
+                <!-- RIGHT LEG -->
+                <line x1="150" y1="240" x2="185" y2="290"
+                      stroke="#FFD43B"
+                      stroke-width="6"/>
+
+                <!-- STONES BUILDING FROM BOTTOM TO TOP -->
+                {% for i in range(5) %}
+                    <rect
+                        class="stone-block"
+                        x="100"
+                        y="{{ 410 - (i * 30) }}"
+                        width="100"
+                        height="30"
+                        rx="2"
+                        fill="#777777"
+                        stroke="#333333"
+                        stroke-width="3"
+                        {% if i >= stones %}
+                            style="display:none"
+                        {% endif %}
+                    />
+                {% endfor %}
+
+            </svg>
+
+            <!-- MESSAGE -->
+            <p id="devil-message">
+
+                {% if last_guess_result == "correct" %}
+                    CORRECT GUESS! STONE ADDED!
+
+                {% elif last_guess_result == "wrong" %}
+                    WRONG GUESS! CHANCE LOST!
+
+                {% elif game_status == "won" %}
+                    ALL STONES BUILT! PERSON SAVED!
+
+                {% elif game_status == "lost" %}
+                    ALL 5 CHANCES USED!
+
+                {% else %}
+                    SAVE THE PERSON!
+                {% endif %}
+
+            </p>
+
+        </div>
+
+        <!-- WORD -->
+        <div class="word-section">
+            <p>GUESS THE SECRET WORD</p>
+            <div class="hidden-word">{{ display_word }}</div>
+        </div>
+
+        <!-- A-Z KEYBOARD -->
+        <div class="keyboard-section">
+            <p>SELECT A LETTER</p>
+
+            <div class="keyboard">
+
+                {% for letter in "ABCDEFGHIJKLMNOPQRSTUVWXYZ" %}
+
+                    <form method="POST"
+                          action="{{ url_for('game') }}">
+
+                        <input type="hidden"
+                               name="letter"
+                               value="{{ letter }}">
+
+                        <button type="submit"
+                                class="letter-button"
+                                {% if letter in guessed_letters or game_status != "playing" %}
+                                    disabled
+                                {% endif %}>
+
+                            {{ letter }}
+
+                        </button>
+
+                    </form>
+
+                {% endfor %}
+
+            </div>
+        </div>
+
+        <!-- GUESSED LETTERS -->
+        <div class="guessed-section">
+            <p>GUESSED LETTERS</p>
+
+            <div class="guessed-letters">
+                {% for letter in guessed_letters %}
+                    {{ letter }}
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- WIN -->
+        {% if game_status == "won" %}
+
+            <div class="result-box victory">
+                <h2>PERSON SAVED!</h2>
+                <p>Congratulations! You guessed the word.</p>
+                <p>Secret Word: {{ secret_word }}</p>
+                <a href="{{ url_for('restart') }}">PLAY AGAIN</a>
+            </div>
+
+        {% endif %}
+
+        <!-- GAME OVER -->
+        {% if game_status == "lost" %}
+
+            <div class="result-box defeat">
+                <h2>GAME OVER!</h2>
+                <p>You used all 5 wrong guesses.</p>
+                <p>Secret Word: {{ secret_word }}</p>
+                <a href="{{ url_for('restart') }}">TRY AGAIN</a>
+            </div>
+
+        {% endif %}
+
+        <!-- FOOTER -->
+        <footer class="game-footer">
+            <a href="{{ url_for('home') }}">BACK TO HOME</a>
+        </footer>
+
+    </div>
+</div>
+
+</body>
+</html>

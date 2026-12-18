@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DEVIL'S HANGMAN</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="home-page">
+
+    <div class="background-overlay"></div>
+
+    <main class="home-container">
+
+        <p class="warning-text">⚠ ENTER AT YOUR OWN RISK ⚠</p>
+
+        <h1 class="game-title">
+            DEVIL'S
+            <span>HANGMAN</span>
+        </h1>
+
+        <p class="subtitle">
+            SIX CHANCES. ONE WORD. NO ESCAPE.
+        </p>
+
+        <div class="devil-symbol">😈</div>
+
+        <p class="intro-text">
+            Welcome to the Devil's domain.
+            <br>
+            Guess the hidden word before your chances disappear.
+        </p>
+
+        <a href="{{ url_for('start_game') }}" class="start-button">
+            <span>ENTER THE GAME</span>
+        </a>
+
+        <p class="bottom-text">
+            THE DEVIL IS WATCHING YOU
+        </p>
+
+    </main>
+
+</body>
+</html>
