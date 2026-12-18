@@ -1,0 +1,66 @@
+# DEVIL'S HANGMAN GAME
+
+A Python Flask-based Hangman game with a unique stone-building rescue mechanism.
+
+## About the Project
+DEVIL'S HANGMAN is a word-guessing game where players must guess the hidden word using letter choices from A to Z.
+
+Every correct guess adds a supporting stone beneath the hanging character. The goal is to build all five stones and save the character.
+
+## Features
+- A–Z letter selection.
+- Five wrong guessing chances.
+- Correct guess adds one supporting stone.
+- Five stones build upward to support the character.
+- Win and Game Over conditions.
+- Restart game option.
+- Dark-themed user interface.
+
+## Technologies Used
+- Python
+- Flask
+- HTML
+- CSS
+- JavaScript
+
+## Project Structure
+```text
+DEVILS-HANGMAN-GAME/
+├── app.py
+├── requirements.txt
+├── static/
+│   ├── css/
+│   │   └── style.css
+│   └── js/
+│       └── game.js
+└── templates/
+    ├── index.html
+    └── game.html
+```
+
+## How to Run
+
+1. Clone this repository.
+2. Install the required packages:
+
+```bash
+pip install -r requirements.txt
+```
+
+3. Run the application:
+
+```bash
+python app.py
+```
+
+4. Open your browser and visit:
+
+```text
+http://127.0.0.1:5000
+```
+
+## Developer
+Created as a Python Flask project.
+
+## License
+This project is available for learning and educational purposes.
